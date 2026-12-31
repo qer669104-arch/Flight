@@ -1,0 +1,21 @@
+name: Build FlightLog iOS
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild clean build -project FlightLog.xcodeproj -scheme FlightLogApp -configuration Release -sdk iphoneos -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+          mkdir -p build/Payload
+          cp -r build/DerivedData/Build/Products/Release-iphoneos/FlightLogApp.app build/Payload/
+          cd build && zip -r FlightLog-Unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlightLog-Unsigned-IPA
+          path: build/FlightLog-Unsigned.ipa
