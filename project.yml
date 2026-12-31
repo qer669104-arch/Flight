@@ -1,0 +1,41 @@
+name: FlightLog
+options:
+  bundleIdPrefix: com.personal.flightlog
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+
+targets:
+  FlightLogApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: FlightLogApp
+    info:
+      path: FlightLogApp/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.flightlog.app
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        NSSupportsLiveActivities: YES
+    dependencies:
+      - target: FlightLogWidget
+        embed: true
+
+  FlightLogWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: FlightLogWidget
+      - path: FlightLogApp/LiveActivity/FlightActivityAttributes.swift
+    info:
+      path: FlightLogWidget/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.flightlog.app.widget
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
